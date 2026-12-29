@@ -13,18 +13,15 @@ int main()
 
 {
 	struct point p1, p2; 
-	int xx;
-	int yy; 
-	double distance; 
+	double dx, dy, distance;
 
 	printf("1번 점의 좌표를 입력하세요 :"); 
-	scanf("%d %d", &p1.x, &p1.y);
+	if (scanf("%d %d", &p1.x, &p1.y) != 2) return EXIT_FAILURE;
 	printf("2번 점의 좌표를 입력하세요 "); 
-	scanf("%d %d", &p2.x, &p2.y);
+	if (scanf("%d %d", &p2.x, &p2.y) != 2) return EXIT_FAILURE;
 
-	xx = abs(p1.x - p2.x); 
-	yy = abs(p1.y - p2.y); 
-
-	distance = sqrt(xx * xx + yy * yy); 
+	dx = (double)p1.x - p2.x;
+	dy = (double)p1.y - p2.y;
+	distance = hypot(dx, dy); 
 	printf("두점 사이의 거리: %f", distance); 
 }
